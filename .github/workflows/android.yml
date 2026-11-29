@@ -2,6 +2,11 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to create (leave empty for build-only)"
+        required: false
+        default: ""
   push:
     branches:
       - master
@@ -54,11 +59,7 @@ jobs:
 
       - name: Install Android SDK and NDK
         run: |
-          sdkmanager \
-            "platform-tools" \
-            "platforms;android-31" \
-            "build-tools;31.0.0" \
-            "ndk;18.1.5063045"
+          sdkmanager             "platform-tools"             "platforms;android-31"             "build-tools;31.0.0"             "ndk;18.1.5063045"
 
       - name: Configure legacy NDK for Gradle
         working-directory: projects/NarutoSenki/proj.android-studio
