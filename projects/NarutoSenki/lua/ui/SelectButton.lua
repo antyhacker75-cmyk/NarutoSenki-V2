@@ -101,7 +101,8 @@ function SelectButton:click()
         if self._clickTime == 0 then
             log('Click character ' .. self._charName)
 
-            if save.isVoice() then
+            -- Guy has no Intro/Guy.wav asset in this build; don't request a missing file.
+            if save.isVoice() and self._charName ~= 'Guy' then
                 audio.stopAllSounds()
                 audio.playSound(fmt('Audio/Intro/%s.wav', self._charName))
             end

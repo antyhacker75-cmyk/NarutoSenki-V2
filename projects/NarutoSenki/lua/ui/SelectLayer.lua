@@ -18,7 +18,7 @@ function SelectLayer:init()
     end
     self.enableHardCore = false
 
-    self.pageNum = 4
+    self.pageNum = 3
 
     self._comLabel1 = nil
     self._comLabel2 = nil
@@ -52,7 +52,8 @@ function SelectLayer:init()
 
     tools.addSprites('Record.plist', 'Record2.plist', 'Select.plist',
                      'UI.plist', 'Report.plist', 'Ougis.plist', 'Ougis2.plist',
-                     'Map.plist', 'Gears.plist', 'Ranking.plist')
+                     'Map.plist', 'Gears.plist', 'Ranking.plist',
+                     'Unit/Ninja/Guy/Guy.plist')
 
     -- if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID then
     -- if not KTools:checkMD5() then
@@ -188,7 +189,11 @@ function SelectLayer:init()
         if charName == 'None' and not self.isNetworkMode then
             selectSkin = 'None3'
         end
-        local select_btn = SelectButton:create(selectSkin .. '_select.png')
+        local selectImage = selectSkin .. '_select.png'
+        -- Guy has no dedicated select-atlas portrait; use his own animation frame
+        -- instead of reusing Rock Lee's portrait.
+        if charName == 'Guy' then selectImage = 'Guy_Idle_01.png' end
+        local select_btn = SelectButton:create(selectImage)
         select_btn._selectLayer = self
         select_btn._charName = charName
         --           -- LAYOUT --
@@ -618,17 +623,28 @@ function SelectLayer:setSelected(btn)
         self._heroHalfImage:removeFromParent()
         local charName = '#' .. btn._charName
 
-        self._heroHalfImage = display.newSprite(charName .. '_half.png', 10, 10)
+        local halfFrame = charName .. '_half.png'
+        if btn._charName == 'Guy' then halfFrame = '#Guy_Idle_01.png' end
+        self._heroHalfImage = display.newSprite(halfFrame, 10, 10)
         self._heroHalfImage:setAnchorPoint(CCPoint(0, 0))
         self:addChild(self._heroHalfImage, 1)
 
         self._heroName:removeFromParent()
-        self._heroName = display.newSprite(charName .. '_font.png', 100, 20)
-        self._heroName:setAnchorPoint(CCPoint(0.5, 0))
+        if btn._charName == 'Guy' then
+            self._heroName = ui.newTTFLabelWithShadow({
+                text = 'MIGHT GUY', size = 16, x = 100, y = 20,
+                align = ui.TEXT_ALIGN_CENTER, dimensions = CCSize(150, 24),
+                valign = ui.TEXT_VALIGN_CENTER
+            })
+        else
+            self._heroName = display.newSprite(charName .. '_font.png', 100, 20)
+            self._heroName:setAnchorPoint(CCPoint(0.5, 0))
+        end
         self:addChild(self._heroName, 5)
     elseif not self._com1Select then
-        self._comSelector1:setDisplayFrame(
-            display.newSpriteFrame(self.selectHero .. '_small.png'))
+        local smallFrame = self.selectHero .. '_small.png'
+        if self.selectHero == 'Guy' then smallFrame = 'Guy_Idle_01.png' end
+        self._comSelector1:setDisplayFrame(display.newSpriteFrame(smallFrame))
 
         if btn._clickTime >= 2 then
             self._com1Select = self.selectHero
@@ -640,8 +656,9 @@ function SelectLayer:setSelected(btn)
                 display.newSpriteFrame('com_label2.png'))
         end
     elseif not self._com2Select then
-        self._comSelector2:setDisplayFrame(
-            display.newSpriteFrame(self.selectHero .. '_small.png'))
+        local smallFrame = self.selectHero .. '_small.png'
+        if self.selectHero == 'Guy' then smallFrame = 'Guy_Idle_01.png' end
+        self._comSelector2:setDisplayFrame(display.newSpriteFrame(smallFrame))
 
         if btn._clickTime >= 2 then
             self._com2Select = self.selectHero
@@ -653,8 +670,9 @@ function SelectLayer:setSelected(btn)
                 display.newSpriteFrame('com_label2.png'))
         end
     elseif not self._com3Select then
-        self._comSelector3:setDisplayFrame(
-            display.newSpriteFrame(self.selectHero .. '_small.png'))
+        local smallFrame = self.selectHero .. '_small.png'
+        if self.selectHero == 'Guy' then smallFrame = 'Guy_Idle_01.png' end
+        self._comSelector3:setDisplayFrame(display.newSpriteFrame(smallFrame))
 
         if btn._clickTime >= 2 then
             self._com3Select = self.selectHero

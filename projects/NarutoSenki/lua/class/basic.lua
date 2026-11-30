@@ -27,11 +27,5 @@ ns.CharactersLayout = {
         _None, 		   'Tobi', 		    'Konan',		_None,      --[[ Right ]] 'Pain',        _None,         _None,
         _None, 		    'Deidara', 		'Kakuzu', 		'Hidan',    --[[ Right ]] 'Kimimaro',    _None,         _None,
         'Itachi', 		'Kisame',		_None, 		    _None,      --[[ Right ]] _None, 		 _None,         _None,
-        -- },
-    -- Page Four
-    -- {
-        'Guy',			_None,			_None,			_None,			_None,      --[[ Right ]] _None,		_None,		    _None,
-        -- _None,			_None,			_None,			_None,      --[[ Right ]] _None,		_None,		    _None,
-        -- _None,			_None,			_None,			_None,      --[[ Right ]] _None,		_None,		    _None,
-    -- },
+        'Itachi', 		'Kisame',		_None, 		    _None,      --[[ Right ]] _None, 		 _None,         'Guy',
 }
